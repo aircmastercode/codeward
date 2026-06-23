@@ -10,7 +10,8 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "CodeWard" }]
+authors = [{ name = "Tanush Singhal", email = "aircmastercode42@gmail.com" }]
+maintainers = [{ name = "Tanush Singhal", email = "aircmastercode42@gmail.com" }]
 keywords = [
     "security",
     "supply-chain",
@@ -36,9 +37,9 @@ classifiers = [
 dependencies = []
 
 [project.urls]
-Homepage = "https://github.com/codeward/codeward"
-Documentation = "https://github.com/codeward/codeward#readme"
-Issues = "https://github.com/codeward/codeward/issues"
+Homepage = "https://github.com/aircmastercode/codeward"
+Documentation = "https://github.com/aircmastercode/codeward#readme"
+Issues = "https://github.com/aircmastercode/codeward/issues"
 
 [project.scripts]
 codeward = "codeward.cli:main"

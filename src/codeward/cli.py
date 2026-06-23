@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from . import __version__
+from . import __author__, __url__, __version__
 from .config import Config
 from .models import Severity
 from .registry import Registry
@@ -44,7 +44,11 @@ def _build_parser() -> argparse.ArgumentParser:
         description="A safety net for AI-generated code. Catches hallucinated packages, "
         "leaked secrets, AI-specific code smells, and license/provenance risk.",
     )
-    parser.add_argument("--version", action="version", version=f"codeward {__version__}")
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"codeward {__version__}\ncreated by {__author__} — {__url__}",
+    )
     sub = parser.add_subparsers(dest="command")
 
     # scan

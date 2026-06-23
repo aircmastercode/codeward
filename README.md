@@ -102,7 +102,18 @@ pytest -q
 ruff check src tests
 ```
 
+## Author
+
+Created and maintained by **[Tanush Singhal](https://github.com/aircmastercode)**.
+
+If you use, fork, or build on CodeWard, please keep the copyright notice and a
+link back to this repository. Stars and credit are appreciated. ⭐
+
 ## License
 
-TBD. Note: CodeWard intends to embed **Gitleaks (MIT)** and **ScanCode Toolkit (Apache‑2.0)**;
-it deliberately avoids bundling AGPL‑licensed components into the proprietary product.
+Licensed under the **MIT License** © 2026 Tanush Singhal — see [LICENSE](./LICENSE).
+
+Under MIT, anyone reusing or redistributing CodeWard (or substantial parts of it)
+**must keep the copyright and license notice**, which is how attribution is
+legally preserved. CodeWard embeds **Gitleaks (MIT)** and **ScanCode Toolkit
+(Apache‑2.0)** and deliberately avoids bundling AGPL‑licensed components.

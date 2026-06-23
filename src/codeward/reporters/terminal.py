@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import sys
 
+from .. import __author__
 from ..models import Check, ScanReport, Severity
 
 _RESET = "\033[0m"
@@ -40,6 +41,7 @@ def render(report: ScanReport, *, color: bool = True) -> str:
 
     lines: list[str] = []
     lines.append(c("CodeWard", _BOLD) + c("  safety net for AI-generated code", _DIM))
+    lines.append(c(f"by {__author__}", _DIM))
     lines.append("")
 
     findings = report.sorted_findings()

@@ -11,3 +11,5 @@ legal opinions and does not guarantee security.
 """
 
 __version__ = "0.1.0"
+__author__ = "Tanush Singhal"
+__url__ = "https://github.com/aircmastercode/codeward"

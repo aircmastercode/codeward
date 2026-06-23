@@ -1,0 +1,28 @@
+# Example: add CodeWard to your own repo's PRs.
+# Copy this into .github/workflows/codeward.yml
+name: CodeWard
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write  # needed to upload SARIF to code scanning
+
+jobs:
+  codeward:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # CodeWard diffs against the PR base
+      - uses: codeward/codeward@v0.1.0
+        with:
+          fail-on: block
+          format: sarif
+          output: codeward.sarif
+      - name: Upload SARIF
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: codeward.sarif

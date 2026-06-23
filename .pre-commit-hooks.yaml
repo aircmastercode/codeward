@@ -1,0 +1,16 @@
+# Lets other repos use CodeWard via pre-commit:
+#
+#   # .pre-commit-config.yaml
+#   repos:
+#     - repo: https://github.com/codeward/codeward
+#       rev: v0.1.0
+#       hooks:
+#         - id: codeward
+- id: codeward
+  name: CodeWard (AI code safety net)
+  description: Catch hallucinated packages, leaked secrets, and license risk in staged changes.
+  entry: codeward scan --staged
+  language: python
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit]

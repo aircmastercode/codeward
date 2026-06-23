@@ -1,0 +1,47 @@
+name: "CodeWard"
+description: "A safety net for AI-generated code: hallucinated packages, leaked secrets, AI smells, and license risk."
+branding:
+  icon: "shield"
+  color: "purple"
+inputs:
+  args:
+    description: "Extra arguments passed to `codeward scan`."
+    required: false
+    default: ""
+  fail-on:
+    description: "Severity that fails the job (info|warn|block|never)."
+    required: false
+    default: "block"
+  format:
+    description: "Report format (terminal|json|sarif)."
+    required: false
+    default: "sarif"
+  output:
+    description: "File to write the report to (e.g. codeward.sarif)."
+    required: false
+    default: "codeward.sarif"
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Install CodeWard
+      shell: bash
+      run: pipx install codeward || pip install codeward
+    - name: Run CodeWard
+      shell: bash
+      run: |
+        # On PRs, scan only what changed in the PR; otherwise scan the tree.
+        if [ -n "${{ github.base_ref }}" ]; then
+          git fetch --no-tags --depth=1 origin "${{ github.base_ref }}"
+          RANGE="--range origin/${{ github.base_ref }}"
+        else
+          RANGE="--all"
+        fi
+        codeward scan $RANGE \
+          --format "${{ inputs.format }}" \
+          --fail-on "${{ inputs.fail-on }}" \
+          --output "${{ inputs.output }}" \
+          ${{ inputs.args }}

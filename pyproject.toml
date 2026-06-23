@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "codeward"
+version = "0.1.0"
+description = "A safety net for AI-generated code: catches hallucinated packages, leaked secrets, AI-specific code smells, and license/provenance risk — on every commit."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "CodeWard" }]
+keywords = [
+    "security",
+    "supply-chain",
+    "slopsquatting",
+    "secrets",
+    "license-compliance",
+    "ai",
+    "pre-commit",
+    "sast",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+# Runtime: stdlib only. A supply-chain safety tool should not itself be a
+# supply-chain risk. The LLM check (Check 3) shells out to a user-provided
+# endpoint and needs no extra packages.
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/codeward/codeward"
+Documentation = "https://github.com/codeward/codeward#readme"
+Issues = "https://github.com/codeward/codeward/issues"
+
+[project.scripts]
+codeward = "codeward.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/codeward"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/codeward", "README.md", "LICENSE", "PLAN.md"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

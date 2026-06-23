@@ -1,0 +1,31 @@
+# Example CodeWard config. Place at the repo root as `.codeward.toml`, or put
+# the same keys under [tool.codeward] in pyproject.toml. Every value is optional.
+
+# --- which checks run ---
+enable_packages = true
+enable_secrets  = true
+enable_licenses = true
+enable_smells   = false   # opt-in: AI code-smell review (LLM, bring-your-own-key)
+
+# --- Check 1: package risk ---
+typo_distance         = 2     # max edit distance to a popular name to flag
+new_package_days      = 30    # "recently published" risk window
+low_download_threshold = 100  # monthly downloads considered "low"
+allow_packages = ["my-internal-tool"]   # never flag these
+
+# --- Check 2: secrets ---
+allow_secrets = ["AKIA_EXAMPLE_DUMMY_KEY"]  # regexes for known false positives
+
+# --- Check 4a: licenses ---
+project_license = "MIT"                 # auto-detected if omitted
+allow_licenses  = ["lgpl-3.0"]          # licenses you've vetted
+
+# --- Check 3: AI smells (LLM) ---
+llm_model       = "gpt-4o-mini"
+llm_base_url    = "https://api.openai.com/v1"
+llm_api_key_env = "CODEWARD_LLM_API_KEY"  # CodeWard reads the key from this env var
+llm_max_hunks   = 40
+
+# --- reporting ---
+fail_on = "block"          # info | warn | block  (build fails at/above this)
+ignore_rules = ["secrets/generic-high-entropy"]

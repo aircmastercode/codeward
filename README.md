@@ -34,18 +34,73 @@ CodeWard is the **two‑minute‑install safety net for the individual developer
 
 ## Status
 
-🚧 Early planning / pre‑MVP. See **[PLAN.md](./PLAN.md)** for the full strategy, market
-research, MVP spec, architecture, roadmap, pricing, and references.
+✅ **Working MVP.** The local CLI runs Checks 1, 2, and 4a today (package
+hallucination, secrets, dependency-license compatibility), plus an opt-in Check 3
+(AI code smells). It outputs terminal / JSON / SARIF and ships a pre-commit hook
+and GitHub Action.
 
-## Planned quick start (MVP)
+See **[PLAN.md](./PLAN.md)** for the full strategy, market research, roadmap, and
+pricing; **[docs/RESEARCH.md](./docs/RESEARCH.md)** for the feasibility and
+competitive validation done while building; and **[docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)**
+for how it works.
+
+## Quick start
 
 ```bash
-brew install codeward      # or: pipx install codeward
-codeward scan              # scan the current diff
-codeward install-hook      # add the pre-commit hook
+pipx install codeward          # (or: pip install codeward)
+
+codeward scan                  # scan staged changes (pre-commit style)
+codeward scan --all            # scan the whole working tree
+codeward scan --range main     # scan main...HEAD (CI)
+codeward install-hook          # add a git pre-commit hook
+codeward check-package easy-requests --ecosystem pypi   # vet a single name
 ```
 
-On the free tier, your source code never leaves your machine.
+On the free tier, your source code never leaves your machine. CodeWard has **no
+runtime dependencies** — a supply-chain tool shouldn't itself be a supply-chain
+risk.
+
+### Example output
+
+```text
+  ✖ BLOCK [Packages] pypi package 'reqeusts-http-helper': does not exist
+      requirements.txt:3  packages/nonexistent
+      does not exist on the registry — likely a hallucinated package
+      → Did you mean 'requests'? Remove it or confirm it's intentional.
+
+  ✖ BLOCK [Secrets] Possible secret: AWS Access Key ID
+      app.py:2  secrets/aws-access-key
+      → Remove the secret, rotate it immediately, use an env var or secret manager.
+```
+
+### Use as a pre-commit hook
+
+```yaml
+# .pre-commit-config.yaml
+repos:
+  - repo: https://github.com/codeward/codeward
+    rev: v0.1.0
+    hooks:
+      - id: codeward
+```
+
+### Use in GitHub Actions
+
+See [`examples/github-action-usage.yml`](./examples/github-action-usage.yml).
+
+## Configuration
+
+All optional — `codeward scan` works with zero config. To customize, add
+`.codeward.toml` (or a `[tool.codeward]` table in `pyproject.toml`). See
+[`examples/codeward.toml`](./examples/codeward.toml).
+
+## Development
+
+```bash
+pip install -e ".[dev]"
+pytest -q
+ruff check src tests
+```
 
 ## License
 

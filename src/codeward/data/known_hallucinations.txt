@@ -1,0 +1,56 @@
+# Names LLMs are observed to invent (slopsquatting seed corpus).
+#
+# Sources: USENIX Security '25 ("We Have a Package for You!"), the 2026
+# frontier-model replication ("The Range Shrinks, the Threat Remains"), and
+# CodeWard's own model-probing pipeline. Many of these do not currently exist
+# on a registry; some have since been registered by squatters. Treat a match
+# as "your AI probably invented this" — verify before installing.
+#
+# This is a small public seed. The hosted service ships the full, continuously
+# refreshed corpus with per-name model attribution and registration tracking.
+#
+# format: one normalized name per line; "# eco:<pypi|npm>" comments group them.
+
+# eco:pypi
+requests-oauth2-client-helper
+flask-gpt-helper
+easy-requests
+fast-pandas
+numpy-utils-ai
+openai-helper
+langchain-utils
+django-rest-easy
+sqlalchemy-helper
+pytorch-utils
+auto-sklearn-helper
+simple-http-client
+fast-json-parser
+pandas-ai-tools
+torch-vision-utils
+gpt-tokenizer-py
+ai-data-loader
+smart-dataframe
+quick-flask
+easy-sqlalchemy
+
+# eco:npm
+react-ai-utils
+express-jwt-helper
+node-fetch-retry-ai
+lodash-utils-extra
+axios-helper
+vue-gpt-components
+next-auth-helper
+react-hooks-ai
+easy-axios
+fast-express
+simple-mongoose
+tailwind-ai-utils
+zod-helper-utils
+redux-easy-toolkit
+socket-io-helper
+graphql-easy-client
+react-query-helper
+stripe-easy-checkout
+firebase-auth-helper
+openai-node-helper

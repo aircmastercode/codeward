@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CodeWard — a safety net for AI-generated code</title>
+  <meta name="description" content="CodeWard catches the packages your AI just made up, the secrets it leaked, the auth checks it forgot, and the GPL code it copied — on every commit." />
+  <meta property="og:title" content="CodeWard — a safety net for AI-generated code" />
+  <meta property="og:description" content="Catch hallucinated packages, leaked secrets, AI code smells, and license risk — on every commit." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <a class="brand" href="#top">
+      <svg class="logo" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+        <path d="M12 2l8 3v6c0 5-3.4 8.4-8 11-4.6-2.6-8-6-8-11V5l8-3z" fill="url(#g)" stroke="#c4b5fd" stroke-width="0.6"/>
+        <path d="M8.5 12.2l2.3 2.3 4.7-4.9" fill="none" stroke="#0b0b12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset="1" stop-color="#6366f1"/></linearGradient></defs>
+      </svg>
+      <span>CodeWard</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#checks">Checks</a>
+      <a href="#how">How it works</a>
+      <a href="#checker">Try it</a>
+      <a class="ghlink" href="https://github.com/aircmastercode/codeward" target="_blank" rel="noopener">GitHub ★</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="badge">Free · open source · runs locally</div>
+        <h1>Catch the packages your AI<br/><span class="grad">just made up.</span></h1>
+        <p class="lede">
+          Your AI assistant invents packages, leaks secrets, forgets auth checks, and
+          copies GPL code. <strong>CodeWard</strong> catches all four — on every commit,
+          before they reach <code>main</code>.
+        </p>
+        <div class="cmd">
+          <code id="install-cmd">pipx install codeward</code>
+          <button class="copy" data-copy="pipx install codeward" aria-label="Copy install command">Copy</button>
+        </div>
+        <div class="cta">
+          <a class="btn primary" href="#checker">Try the live checker</a>
+          <a class="btn ghost" href="https://github.com/aircmastercode/codeward" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <p class="tiny">No account. No code leaves your machine. No runtime dependencies.</p>
+      </div>
+
+      <!-- STYLED TERMINAL DEMO -->
+      <div class="terminal" role="img" aria-label="Example CodeWard scan output">
+        <div class="term-bar"><span></span><span></span><span></span><em>codeward scan</em></div>
+        <pre class="term-body"><span class="c-dim">$</span> codeward scan --staged
+
+<span class="c-bold">CodeWard</span> <span class="c-dim">safety net for AI-generated code</span>
+<span class="c-dim">by Tanush Singhal</span>
+
+  <span class="c-red">✖ BLOCK</span> <span class="c-dim">[Packages]</span> pypi 'reqeusts-http-helper': does not exist
+      <span class="c-dim">requirements.txt:3  packages/nonexistent</span>
+      <span class="c-arrow">→ Did you mean 'requests'? Likely a hallucinated package.</span>
+
+  <span class="c-red">✖ BLOCK</span> <span class="c-dim">[Secrets]</span> AWS Access Key ID
+      <span class="c-dim">app.py:2  secrets/aws-access-key</span>
+      <span class="c-arrow">→ Remove &amp; rotate it; use an env var or secret manager.</span>
+
+  <span class="c-yellow">▲ WARN</span> <span class="c-dim">[Licenses]</span> 'some-lib' is AGPL-3.0
+      <span class="c-dim">requirements.txt:5  licenses/network-copyleft</span>
+      <span class="c-arrow">→ May attach copyleft obligations to your project. Review.</span>
+
+<span class="c-dim">────────────────────────────────────────────</span>
+  <span class="c-red">2 block</span>  <span class="c-yellow">1 warn</span>  <span class="c-dim">0 info</span>
+  <span class="c-dim">3 files · 41 ms</span></pre>
+      </div>
+    </section>
+
+    <!-- WHY / STATS -->
+    <section class="stats">
+      <div><b>~45%</b><span>of AI-written code has a known security flaw</span></div>
+      <div><b>~2×</b><span>the human rate of secret leaks in AI commits</span></div>
+      <div><b>5–20%</b><span>of AI-recommended packages are hallucinated</span></div>
+    </section>
+
+    <!-- FOUR CHECKS -->
+    <section id="checks" class="section">
+      <h2>Four checks, one command</h2>
+      <p class="sub">Everything AI specifically gets wrong — bundled into a single <code>codeward scan</code>.</p>
+      <div class="grid">
+        <div class="card">
+          <div class="ic">📦</div>
+          <h3>Hallucinated packages</h3>
+          <p>Flags dependencies your AI invented, or that are brand-new, low-reputation, or a typo of a popular name (slopsquatting guard).</p>
+        </div>
+        <div class="card">
+          <div class="ic">🔑</div>
+          <h3>Leaked secrets</h3>
+          <p>Catches API keys, tokens, and private keys before they're committed — with careful filtering so it doesn't cry wolf.</p>
+        </div>
+        <div class="card">
+          <div class="ic">🧠</div>
+          <h3>AI code smells</h3>
+          <p>Spots the "almost-right" patterns: disabled TLS, swallowed errors, SQL injection, shell=True — plus optional LLM review.</p>
+        </div>
+        <div class="card">
+          <div class="ic">⚖️</div>
+          <h3>License &amp; provenance</h3>
+          <p>Warns when a dependency's license (GPL/AGPL) could attach unwanted legal obligations to your codebase.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" class="section alt">
+      <h2>How it works</h2>
+      <div class="steps">
+        <div class="step"><span>1</span><h3>Install once</h3><p><code>pipx install codeward</code> — a single command, no dependencies.</p></div>
+        <div class="step"><span>2</span><h3>It watches your diffs</h3><p>Runs on every commit (pre-commit hook) and pull request (GitHub Action), checking only what changed.</p></div>
+        <div class="step"><span>3</span><h3>It blocks the bad stuff</h3><p>Serious issues stop the commit; everything else is a clear, ranked report telling you what to fix.</p></div>
+      </div>
+      <div class="privacy">
+        <strong>🔒 Your code never leaves your machine.</strong>
+        On the free tier, all four checks run locally. A supply-chain safety tool
+        shouldn't itself be a supply-chain risk — so CodeWard has zero runtime dependencies.
+      </div>
+    </section>
+
+    <!-- LIVE CHECKER -->
+    <section id="checker" class="section">
+      <h2>Am I shipping a fake package?</h2>
+      <p class="sub">A quick client-side heuristic check. The full CLI also verifies live against PyPI &amp; npm.</p>
+      <div class="checker">
+        <div class="checker-input">
+          <select id="eco" aria-label="Ecosystem">
+            <option value="pypi">PyPI (Python)</option>
+            <option value="npm">npm (JavaScript)</option>
+          </select>
+          <input id="pkg" type="text" placeholder="e.g. easy-requests, reqeusts, react-ai-utils" autocomplete="off" />
+          <button id="check-btn" class="btn primary">Check</button>
+        </div>
+        <div id="result" class="result" hidden></div>
+        <p class="tiny">Try: <button class="chip" data-fill="easy-requests" data-eco="pypi">easy-requests</button>
+          <button class="chip" data-fill="reqeusts" data-eco="pypi">reqeusts</button>
+          <button class="chip" data-fill="requests" data-eco="pypi">requests</button>
+          <button class="chip" data-fill="react-ai-utils" data-eco="npm">react-ai-utils</button>
+        </p>
+      </div>
+    </section>
+
+    <!-- CTA / WAITLIST -->
+    <section class="section alt cta-final">
+      <h2>Ship AI code with a safety net</h2>
+      <p class="sub">Install it in two minutes, or get notified about the hosted version, team dashboard, and provenance reports.</p>
+      <div class="cmd center">
+        <code>pipx install codeward</code>
+        <button class="copy" data-copy="pipx install codeward">Copy</button>
+      </div>
+      <!-- Replace action="#" with your waitlist form endpoint (Tally/Formspree/ConvertKit). -->
+      <form class="waitlist" action="#" method="post" onsubmit="return false;">
+        <input type="email" name="email" placeholder="you@example.com" aria-label="Email" required />
+        <button class="btn primary" type="submit">Join the waitlist</button>
+      </form>
+      <p class="tiny" id="waitlist-note"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <svg class="logo" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><use href="#g"/><path d="M12 2l8 3v6c0 5-3.4 8.4-8 11-4.6-2.6-8-6-8-11V5l8-3z" fill="#6366f1"/><path d="M8.5 12.2l2.3 2.3 4.7-4.9" fill="none" stroke="#0b0b12" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>CodeWard</span>
+    </div>
+    <p>Created by <a href="https://github.com/aircmastercode" target="_blank" rel="noopener">Tanush Singhal</a> · MIT License · <a href="https://github.com/aircmastercode/codeward" target="_blank" rel="noopener">GitHub</a></p>
+    <p class="tiny">CodeWard surfaces risk for you (or your lawyer) to review. It does not provide legal opinions or guarantee security.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
